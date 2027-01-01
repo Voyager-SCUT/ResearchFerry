@@ -109,9 +109,19 @@ Researchers worldwide are welcome to [⭐ Star ResearchFerry](https://github.com
 
 ## 2. What is ResearchFerry?
 
-**ResearchFerry** is a cloud computing and replication toolkit for researchers in economics, finance, management, demography and related social sciences. Each paper can have its own private GitHub repository. Run existing workflows in a browser or authorize an AI assistant to help write code, submit jobs and interpret results in conversation.
+**ResearchFerry lets you use ChatGPT to coordinate research computing and replication in the cloud.** Built for researchers in economics, finance, management, demography and related social sciences, it lets you ask a question on your phone, run the analysis in the cloud and return to your computer to check the figures and continue writing.
 
-Suppose you ask, “When the discount factor rises from 0.96 to 0.98, which households change their saving the most?” The example solves both cases for the same **20 households across six pension scenarios**. You can trace the figure back to each paired observation, the code, the parameters and the software versions.
+Once you connect the [dispatch tool](.agents/skills/dispatch-research/SKILL.md) and grant the necessary permissions, you can use **ChatGPT on a phone, tablet or computer** to help edit code, submit jobs and interpret results. Each paper can have its own private **GitHub** repository for code and version history. **GitHub Actions** runs the analysis, checks the results and generates figures in the cloud. You can also use **Google Drive** to store research materials and receive results.
+
+### From a question on your phone to a figure in your paper
+
+A referee asks whether the average change in saving masks differences across households. You’re away from your desk, so you ask ChatGPT on your phone.
+
+**“In the paper’s two-period model, raise the discount factor from 0.96 to 0.98 and hold everything else fixed. Which household and pension scenario show the largest increase in saving? Give me a household-level comparison table, figures in Chinese and English, and a link to the run.”**
+
+1. **The cloud job can run with your MacBook Pro switched off.** With the inputs uploaded and the job queued on a GitHub-hosted runner, the analysis can proceed without your computer as long as it needs no local services. The example solves the model at both parameter values for the same **20 synthetic households across six pension scenarios**, giving 120 matched comparisons.
+2. **Open the results when you’re back at your desk.** Download the results directly from GitHub Actions. If you’ve configured and verified the Google Drive integration, designated workflows can also update `Results/Latest.zip` automatically. With desktop sync enabled, Google Drive resumes syncing when your Mac or Windows computer comes back online.
+3. **Trace the figure to the calculation.** Open the `Matched` sheet in `Tables/results.xlsx` and sort `delta_saving` from largest to smallest. With the default inputs, **household 20 in scenario 6 has the largest increase in saving, about 0.774 model units**. A coauthor can use the run ID to find the code revision, parameters and software environment and reproduce the figure.
 
 **V1.0 preview** · Two private repositories under one account independently ran the synthetic examples. **Both regression slopes and all 12 simulation summaries matched.** [See how we checked](docs/ACCEPTANCE.md).
 
@@ -127,7 +137,7 @@ Suppose you ask, “When the discount factor rises from 0.96 to 0.98, which hous
 | **Mac or Windows** | Edit the manuscript, inspect outputs and optionally configure desktop sync. |
 | **Phone or tablet** | Check progress and results in a browser. Remote dispatch depends on account and tool permissions. |
 
-**When can I shut down my computer?** Once inputs are uploaded and the hosted job is queued, you can disconnect if the job needs no local services. Keep your computer online if it serves as the runner.
+**You only need GitHub to get started.** [Reproduce the example figure](#reproduce-a-figure) in your browser. End-to-end mobile control and native Drive transfers still need independent testing. Follow the [deployment guide](DEPLOYMENT.md) to check permissions and test your setup. If your own computer serves as the runner, keep it online during the job.
 
 ## 3. What can ResearchFerry help you do?
 
