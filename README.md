@@ -37,13 +37,13 @@ Once inputs are uploaded and the hosted job is queued, you can turn off your com
 
 | Status | Scope |
 |---|---|
-| Tested in the maintainer’s environment | Synthetic panel checks, single-regressor pooled OLS and individual fixed-effects point estimates, a two-period model, Excel, and two figures in Chinese monochrome and English color as PDF and 600 dpi PNG |
+| Verified on two private repositories in one account | Synthetic panel checks, single-regressor pooled OLS and individual fixed-effects point estimates, a two-period model, Excel, and two figures in Chinese monochrome and English color as PDF and 600 dpi PNG |
 | Implemented with separate permissions | Drive transfers and readback, task routing and template bundle comparison. Self-tests use bundled synthetic data. Native transfer requires a fresh acceptance test with your own identity |
 | Included, separate setup | [Single-paper creation](admin/README.md) and [multi-paper management](admin/MANAGER.md), registration, dispatch, audit and archiving. Tests use simulated remote services. Verify actual provisioning separately |
 | Entry points awaiting validation | Native MATLAB and Stata synthetic tests require licenses and suitable runners. Fresh-account deployment and phone-only operation still need independent testing |
 | Roadmap | V2 empirical methods including DID, IV, event studies and clustered inference. V3 life-cycle and OLG solvers. V4 table-level replication and revisions. V5 multi-agent collaboration |
 
-**Replication standard.** Fix the code and inputs, rerun independently and compare both slopes and the 12 simulation summaries. See the [acceptance checks](docs/ACCEPTANCE.md).
+**Replication check.** Both regression slopes and all 12 simulation summaries matched across the template and its private copy. An authorized assistant transferred and re-downloaded two synthetic ZIPs. Native Actions-to-Drive access still requires independent verification. See the [test record and limitations](docs/ACCEPTANCE.md).
 
 ## Try a request
 

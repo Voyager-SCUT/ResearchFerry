@@ -10,6 +10,17 @@ Use a personal account, an empty private repository and synthetic data. Handle s
 
 **If an assistant is helping you set up**, try “Walk me through this guide using synthetic data. Check access and existing projects first. Let me sign in and approve any charges. Stop before overwriting any existing work. Give me a run link and evidence for each completed step.”
 
+## Pick a path
+
+| Goal | Prepare | Success |
+|---|---|---|
+| Reproduce and download | A personal GitHub account with Actions enabled. No Google account or licensed statistics package required | Step 1, two ZIPs |
+| Automatic Drive delivery | Your own Google account, Drive space and permission to manage an isolated Google Cloud project | Steps 2–5 and a verified readback. Stop for a budget decision if billing is required |
+| Mobile requests | An assistant authorized for the private repository, workflow dispatch and downloads | Preview first in step 6. An already queued hosted job can continue when your computer is off |
+| Many papers | A trusted management host that you control | Step 7. Your credentials and provisioning must be configured separately |
+
+Check your Actions usage and the [test record](docs/ACCEPTANCE.md). An automatic initial check may precede your manual run. Download the two ZIPs from the manual run with a simulation job.
+
 ## 1. Run the examples in a browser
 
 1. [Sign in to GitHub](https://github.com/login). On the full template page choose **Use this template → Create a new repository**. Select your personal account as owner, name the repository `PensionDemo`, select **Private** and leave **Include all branches** off.

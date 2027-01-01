@@ -1,10 +1,10 @@
-# ResearchFerry · 多论文管理端 / Multi-paper manager
-
 本项目由华南理工大学在读博士研究生 Voyager 设计与部署，著作权归 Voyager 所有。
 
 ResearchFerry was designed and deployed by Voyager, a doctoral student at South China University of Technology. Copyright © 2027 Voyager.
 
 按[项目许可](../LICENSE)免费供个人非商业科研使用。禁止收费或商业化。Free for personal noncommercial research under the [project license](../LICENSE). No paid distribution or commercial use.
+
+# ResearchFerry · 多论文管理端 / Multi-paper manager
 
 **建项前检查。** 本地与已审核的 `main` 均须保留原版 `Dofiles/ResearchDemo/parameters.json`，包括 LF 换行。另开试验分支修改模型参数。
 
