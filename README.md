@@ -1,8 +1,10 @@
 # ResearchFerry
 
-**More time for research, less time retracing your steps.** · Cloud computing and replication · [Free for personal, noncommercial research](LICENSE)
+**More time for research, less time retracing your steps.** · Cloud research computing with ChatGPT · [Free for personal, noncommercial research](LICENSE)
 
-**English** · [简体中文](README.zh-CN.md) · [Beginner’s guide](DEPLOYMENT.md) · [Reproduce a figure](#reproduce-a-figure) · [Test record](docs/ACCEPTANCE.md)
+**“Rerun the analysis of employment before and after AI adoption. Split firms by financing constraints.”** Once you’ve set up remote dispatch and sync, send the request to ChatGPT from your phone. Independent cloud jobs keep running while your Mac is off. When you’re back, open the synced figures and compare the revision with the submitted paper.
+
+**English** · [简体中文](README.zh-CN.md) · [AI and employment](#2-what-is-researchferry) · [Beginner’s guide](DEPLOYMENT.md) · [Reproduce a figure](#reproduce-a-figure) · [Test record](docs/ACCEPTANCE.md)
 
 [Features and status](#3-what-can-researchferry-help-you-do) · [Local research comparison](#4-local-research-vs-researchferry) · [ChatGPT comparison](#chatgpt-alone-or-chatgpt-with-researchferry) · [V1–V5 roadmap](#from-v1-to-v5)
 
@@ -109,21 +111,35 @@ Researchers worldwide are welcome to [⭐ Star ResearchFerry](https://github.com
 
 ## 2. What is ResearchFerry?
 
-**ResearchFerry lets you use ChatGPT to coordinate research computing and replication in the cloud.** Built for researchers in economics, finance, management, demography and related social sciences, it lets you ask a question on your phone, run the analysis in the cloud and return to your computer to check the figures and continue writing.
+**ResearchFerry lets you use ChatGPT to run analyses in the cloud and reproduce the results in your paper.** It connects your phone, MacBook Pro and cloud computing environment so you can work on the same project across devices. Researchers in economics, finance and related social sciences can share a figure with coauthors and link to the run so they can check the code version, parameters and inputs.
 
-Once you connect the [dispatch tool](.agents/skills/dispatch-research/SKILL.md) and grant the necessary permissions, you can use **ChatGPT on a phone, tablet or computer** to help edit code, submit jobs and interpret results. Each paper can have its own private **GitHub** repository for code and version history. **GitHub Actions** runs the analysis, checks the results and generates figures in the cloud. You can also use **Google Drive** to store research materials and receive results.
+Connect the [dispatch tool](.agents/skills/dispatch-research/SKILL.md) and grant the required permissions. Then describe the task in **ChatGPT** on your phone, tablet or computer. ChatGPT coordinates the workflows you’ve set up. **GitHub** keeps the code and revision history for each paper, **GitHub Actions** runs the analysis in the cloud, and **Google Drive** stores approved research materials and receives the results.
 
-### From a question on your phone to a figure in your paper
+**Your Mac can be off while the analysis runs.** Upload the inputs and confirm that the job is queued on a remote runner that needs no services from your Mac. Once you’ve set up and tested both Drive transfers and desktop sync, Google Drive for desktop syncs the new results when your Mac comes back online.
 
-A referee asks whether the average change in saving masks differences across households. You’re away from your desk, so you ask ChatGPT on your phone.
+### If AI cuts labor per unit by 20%, why might a firm hire more workers?
 
-**“In the paper’s two-period model, raise the discount factor from 0.96 to 0.98 and hold everything else fixed. Which household and pension scenario show the largest increase in saving? Give me a household-level comparison table, figures in Chinese and English, and a link to the run.”**
+Imagine a factory that needs 100 workers to produce 10,000 units a month. After adopting AI, it needs just 80 workers for the same output. At the new staffing ratio, **a 25% increase in output brings employment back to 100. A 30% increase takes it to 104.**
 
-1. **The cloud job can run with your MacBook Pro switched off.** With the inputs uploaded and the job queued on a GitHub-hosted runner, the analysis can proceed without your computer as long as it needs no local services. The example solves the model at both parameter values for the same **20 synthetic households across six pension scenarios**, giving 120 matched comparisons.
-2. **Open the results when you’re back at your desk.** Download the results directly from GitHub Actions. If you’ve configured and verified the Google Drive integration, designated workflows can also update `Results/Latest.zip` automatically. With desktop sync enabled, Google Drive resumes syncing when your Mac or Windows computer comes back online.
-3. **Trace the figure to the calculation.** Open the `Matched` sheet in `Tables/results.xlsx` and sort `delta_saving` from largest to smallest. With the default inputs, **household 20 in scenario 6 has the largest increase in saving, about 0.774 model units**. A coauthor can use the run ID to find the code revision, parameters and software environment and reproduce the figure.
+Suppose expansion requires a loan. One firm can borrow to buy equipment and fill new orders. Another hits its credit limit. **How do financing constraints shape the employment effects of AI adoption?**
 
-**V1.0 preview** · Two private repositories under one account independently ran the synthetic examples. **Both regression slopes and all 12 simulation summaries matched.** [See how we checked](docs/ACCEPTANCE.md).
+### Run a reviewer’s requested analysis from your phone
+
+Suppose you’ve connected your paper’s data, scripts and computing environment to a private project. While you’re traveling, a journal reviewer asks for evidence on the financing mechanism. You open ChatGPT on your phone.
+
+“Keep the submitted version intact. Split firms into groups with high and low financing constraints using pre-adoption data. Rerun the employment analysis in **Stata**, then use **MATLAB** to simulate investment and employment under a higher borrowing limit. Plot both groups on one chart. Include a separate counterfactual figure, the regression table and links to the runs.”
+
+1. **Estimate employment changes in Stata.** Use an annual firm panel to estimate an event study by year of first AI adoption. Within each financing group, use firms that have yet to adopt AI as controls. Plot relative changes in headcount with 95% confidence intervals for the three years before and after adoption, using the year before adoption as the baseline. Check pre-adoption trends and test for differences between groups.
+2. **Simulate the mechanism in MATLAB.** Under both the original and the higher borrowing limit, solve the firm’s investment and hiring model with and without AI. Compare optimal investment, output and employment. Does expansion offset the decline in labor needed per unit?
+3. **Compare the two figures on your Mac.** Match the employment measure, baseline and time horizon. Can the model explain both the direction and size of the gap in the data? Coauthors can use the run IDs to retrieve the code revision, input checks and output bundles and reproduce the revised tables and figures.
+
+A causal interpretation depends on assumptions such as parallel trends. Employment under a higher borrowing limit is a model counterfactual.
+
+**Scope of this example.** The AI employment study is illustrative and requires your own data and code. V1.0 includes native verification workflows for [Stata](Dofiles/Stata/README.md) and [MATLAB](Dofiles/MATLAB/README.md). Each requires a license and a suitable runner. If your Mac runs Stata or any other part of the job, keep it on and connected.
+
+**What can you reproduce today?** Run the [synthetic Python and GNU Octave example](#reproduce-a-figure) with GitHub alone. It estimates panel regressions, solves a two-period model and produces Excel tables and bilingual figures. In separate runs in two private repositories under the same account, **both regression slopes and all 12 simulation summaries matched**. [See the test record](docs/ACCEPTANCE.md).
+
+### How do the tools work together?
 
 | Tool | Role in a research project |
 |---|---|
@@ -134,10 +150,11 @@ A referee asks whether the average change in saving masks differences across hou
 | **ResearchFerry template** | Start a paper with standard directories, workflows, synthetic data and verification scripts. |
 | **Python** | Read and compare data, estimate regressions, compare scenarios, and generate tables and plots. |
 | **GNU Octave** | Run compatible MATLAB code, solve the example model and check optimality conditions. |
+| **Stata and MATLAB** | Optional native panel checks in a private repository. Stata needs a dedicated self-hosted runner. MATLAB can use a hosted or self-hosted runner. Both require licensing and separate testing. |
 | **Mac or Windows** | Edit the manuscript, inspect outputs and optionally configure desktop sync. |
 | **Phone or tablet** | Check progress and results in a browser. Remote dispatch depends on account and tool permissions. |
 
-**You only need GitHub to get started.** [Reproduce the example figure](#reproduce-a-figure) in your browser. End-to-end mobile control and native Drive transfers still need independent testing. Follow the [deployment guide](DEPLOYMENT.md) to check permissions and test your setup. If your own computer serves as the runner, keep it online during the job.
+**Before working across devices**, follow the [deployment guide](DEPLOYMENT.md) to test mobile dispatch, direct transfers from Actions to Drive and desktop sync. End-to-end verification of these steps is still pending in V1.0.
 
 ## 3. What can ResearchFerry help you do?
 
