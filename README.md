@@ -4,26 +4,187 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Beginner’s guide](DEPLOYMENT.md) · [Reproduce a figure](#reproduce-a-figure) · [Test record](docs/ACCEPTANCE.md)
 
-**Six months after submission, a referee asks you to change one parameter. Can you still find the code, sample and figure you submitted?**
+[Features and status](#3-what-can-researchferry-help-you-do) · [Local research comparison](#4-local-research-vs-researchferry) · [ChatGPT comparison](#chatgpt-alone-or-chatgpt-with-researchferry) · [V1–V5 roadmap](#from-v1-to-v5)
 
-Explore the model in ChatGPT. Rerun it with ResearchFerry in your own private GitHub repository. Each run has an ID that connects the code revision, input checks and results. All you need to try the example is GitHub Actions.
+## 1. Do these research problems sound familiar?
 
-**V1.0 preview** · Two private repositories under one account independently ran the synthetic examples. **Both regression slopes and all 12 simulation summaries matched.** [See how we checked](docs/ACCEPTANCE.md).
+How much of your research day goes into reading new papers, building models and making sense of the results? How much disappears into cleaning files, installing software, debugging scripts and repeating calculations?
+
+**One run checks three data files, estimates two regressions, solves a model under two parameter settings and generates Excel results and bilingual figures.** Click **Run workflow** in your private copy. Once the hosted example is queued, close your laptop. Come back to the same run to find the code, parameters and results.
+
+[Try the synthetic example](#reproduce-a-figure) in your private repository with GitHub Actions enabled. No local statistics software, Google Drive setup or AI subscription required.
 
 Researchers worldwide are welcome to [⭐ Star ResearchFerry](https://github.com/Voyager-SCUT/ResearchFerry) and [follow Voyager-SCUT](https://github.com/Voyager-SCUT) for updates from V1 through V5.
 
-## Where does revision time go?
+**Expand any topic to see the questions researchers face.**
 
-| Task | What slows you down? | How ResearchFerry V1 helps |
+<details>
+<summary><strong>1. Data preparation</strong>  · Three files have the same row count. Why did the regression sample change?</summary>
+
+- How much time do you spend cleaning and merging data or constructing variables?
+- Do you keep converting files to move between Excel, Stata, MATLAB and Python?
+- How often do you find inconsistent variable names, missing values, duplicate observations or incorrect data types?
+- After several rounds of edits, can you still find the original dataset?
+- Are your files too large to upload repeatedly to ChatGPT, Claude or Gemini?
+- Do you have to upload the same data, code and research notes every time you start a new chat?
+- If a manual edit changes your sample, can you trace exactly what happened?
+
+</details>
+
+<details>
+<summary><strong>2. Programming and numerical models</strong>  · You know the economics. How do you know the code is right?</summary>
+
+- How much research time goes into learning Python, Stata, MATLAB or R?
+- Have you ever known exactly which economic question to ask but struggled to turn it into code?
+- Do you ask ChatGPT to write code, then copy it to your computer to run it?
+- When a script fails, do you send screenshots or error messages to an AI assistant and download another revision?
+- How often do you repeat the same cycle of generating, downloading, running and debugging code?
+- Does changing one parameter mean rerunning the model, rebuilding tables and redrawing every figure?
+- Have you spent weeks or months trying to solve a complex model numerically?
+- Even when the program runs, how do you know it implements the equations in your paper correctly?
+
+</details>
+
+<details>
+<summary><strong>3. Hardware and software</strong>  · Your model is still running. Can you close your laptop?</summary>
+
+- Are MATLAB or Stata license fees a strain on your research budget?
+- How much disk space do Python, R, virtual environments and dependencies take up?
+- Does your computer slow down, overheat or run out of memory during large simulations?
+- Do you leave your computer on overnight because a calculation is still running?
+- Do you have to rebuild your research environment whenever you switch computers or reinstall your operating system?
+- Does code that works on a Mac fail on Windows, or vice versa?
+- Would you like to launch a calculation from an ordinary laptop or even your phone?
+
+</details>
+
+<details>
+<summary><strong>4. AI workflows</strong>  · The assistant writes code. Why are you still moving files by hand?</summary>
+
+- Do you spend your day switching between ChatGPT, Claude, VS Code, MATLAB, Stata, Excel and Word?
+- Do uploads, downloads and copy-pasting keep interrupting your train of thought?
+- Have you had to learn about MCP, command-line tools, APIs, terminals and plugins just to get an AI assistant to run your code?
+- Could you manage routine research tasks in plain language without keeping Codex or Claude Code open?
+- Would you like to save tokens and context space by avoiding repeated uploads and long pastes of code or logs?
+- Could you use your phone to request a calculation, change a parameter or check results while traveling or commuting?
+
+</details>
+
+<details>
+<summary><strong>5. Version control</strong>  · Four files say “final.” Which one did you submit?</summary>
+
+- Do you have files named “final,” “final_revised,” “really_final” and “really_final_2”?
+- Do you make a backup copy before every code change?
+- Have you ever needed last month’s code only to find you could no longer recover it?
+- Can you identify the exact script and parameter values behind each figure in your paper?
+- When working on several papers, do you ever mix up their scripts, datasets or results?
+- How much work would you lose if your laptop failed or you accidentally deleted a folder?
+
+</details>
+
+<details>
+<summary><strong>6. Writing and revisions</strong>  · One parameter changed. How many tables and figures need updating?</summary>
+
+- Do you rebuild publication-ready tables and figures by hand every time a regression changes?
+- Do you prepare separate figure styles for Chinese and English manuscripts?
+- How often do you adjust fonts, line widths, colors and image resolution by hand?
+- When a parameter changes, do the numbers in your abstract, main text, tables and appendix still agree?
+- Can you track which revision addresses each referee comment?
+- After months in review, how long does it take to understand your own code again?
+
+</details>
+
+<details>
+<summary><strong>7. Replication and collaboration</strong>  · Could a coauthor reproduce today’s results in six months?</summary>
+
+- Six months after finishing a paper, can you still rerun your own analysis?
+- Has a coauthor ever run the same code and obtained different results?
+- Have differences in software versions, operating systems or dependencies prevented someone from reproducing your findings?
+- Do you scramble to assemble data, scripts, parameters and replication instructions just before submission?
+- What repetitive work would you hand off if you had a digital research team of your own?
+
+</details>
+
+**If any of these sound familiar, ResearchFerry gives you a way to run the same analysis again, inspect what changed and share your work with a coauthor.**
+
+## 2. What is ResearchFerry?
+
+**ResearchFerry** is a cloud computing and replication toolkit for researchers in economics, finance, management, demography and related social sciences. Each paper can have its own private GitHub repository. Run existing workflows in a browser or authorize an AI assistant to help write code, submit jobs and interpret results in conversation.
+
+Suppose you ask, “When the discount factor rises from 0.96 to 0.98, which households change their saving the most?” The example solves both cases for the same **20 households across six pension scenarios**. You can trace the figure back to each paired observation, the code, the parameters and the software versions.
+
+**V1.0 preview** · Two private repositories under one account independently ran the synthetic examples. **Both regression slopes and all 12 simulation summaries matched.** [See how we checked](docs/ACCEPTANCE.md).
+
+| Tool | Role in a research project |
+|---|---|
+| **ChatGPT (optional)** | Discuss research design, write and review code, interpret results and draft text. Submitting jobs requires permission. |
+| **GitHub** | Keep a private repository for each paper and review changes with coauthors. |
+| **GitHub Actions** | Install dependencies, run analyses and checks, and package results for download. |
+| **Google Drive (optional)** | Store permitted inputs and outputs. Configure and test native transfers separately. |
+| **ResearchFerry template** | Start a paper with standard directories, workflows, synthetic data and verification scripts. |
+| **Python** | Read and compare data, estimate regressions, compare scenarios, and generate tables and plots. |
+| **GNU Octave** | Run compatible MATLAB code, solve the example model and check optimality conditions. |
+| **Mac or Windows** | Edit the manuscript, inspect outputs and optionally configure desktop sync. |
+| **Phone or tablet** | Check progress and results in a browser. Remote dispatch depends on account and tool permissions. |
+
+**When can I shut down my computer?** Once inputs are uploaded and the hosted job is queued, you can disconnect if the job needs no local services. Keep your computer online if it serves as the runner.
+
+## 3. What can ResearchFerry help you do?
+
+### Research problems, features and availability
+
+✅ Verified feature or example　🟡 Setup, further testing or additional work required　🔵 Planned
+
+| Problem | What ResearchFerry offers | V1.0 status |
 |---|---|---|
-| Check samples | Excel, DTA and MAT have the same row count. Are the observations identical? | Align households and periods, check duplicate keys and missing values, then compare entries. |
-| Debug code | You keep pasting scripts and screenshots between apps. Which step failed? | Rerun an existing workflow in a browser and find the failed step in its log. |
-| Switch devices | A new laptop needs a fresh setup. Can you close it during a run? | The example runs Python and GNU Octave in the cloud. You can disconnect once the hosted job is queued. |
-| Resume work | A new chat needs the same code and parameters. | Keep both in a private repository. An authorized assistant can pick up a specific revision. |
-| Trace a figure | Three folders say “final.” Which one produced the submitted plot? | Find the commit and compare parameters, tables and figures across revisions. |
-| Check a model | The solver finished. Did it find the optimum? | The two-period example checks numerical solutions against the analytical optimum across 120 paired cases. |
-| Update figures | One change means redrawing both language editions. | Get an Excel workbook plus Chinese monochrome and English color plots in PDF and 600 dpi PNG. |
-| Replicate with a coauthor | How can someone else check the numbers? | Run the example in a separate private copy and compare results. Verify each bundle against its own manifest. |
+| Time spent preparing data | Check dimensions, missing values and panel keys. Write custom merges and variable definitions for each study. | ✅ Basic checks |
+| Incompatible formats | Align XLSX, DTA and MAT by household and period and compare individual values. | ✅ Three formats |
+| Time spent coding | Ask an assistant to draft and review code. Verify the equations and assumptions yourself. | 🟡 Assistant required |
+| Downloading scripts to run locally | Start existing Actions workflows in a browser. | ✅ Browser runs |
+| Sharing screenshots of errors | Find failed steps and logs by run ID. | ✅ Read access required |
+| Redrawing plots after every change | Run baseline and alternative scenarios, calculate differences and redraw figures. | ✅ Two-period model |
+| Limited laptop resources | Use a hosted runner, subject to its resource limits and quotas. | ✅ Example tested |
+| Interrupted calculations | Disconnect after uploading inputs and queuing a self-contained hosted job. | ✅ Hosted runs |
+| Complex installations | Let the workflow install Python, GNU Octave and dependencies. | ✅ Example environment |
+| License costs | The examples use open-source tools. Native MATLAB and Stata still require licenses. | ✅ Bundled examples |
+| Files out of sync | Configure Drive desktop sync and verify versions on each device. | 🟡 Setup required |
+| Repeated AI uploads | Configure the workflow to read designated Drive files directly. | 🟡 Native access awaits testing |
+| Large datasets | The panel workflow accepts up to three files totaling 128 MiB. Larger jobs need a different setup. | 🟡 Size limit |
+| Manual code backups | Compare and restore committed versions with Git. | ✅ Commit history |
+| Mixed-up projects | Keep separate private repositories and folders for different papers. | ✅ Private copies |
+| Rebuilding each project | Choose **Use this template** and copy only the default branch into a private repository. | ✅ Template tested |
+| Bilingual figure formatting | Produce Chinese monochrome and English color figures in PDF and 600 dpi PNG. | ✅ Example tested |
+| Unclear provenance | Follow the run ID to the commit, input checksums and outputs. | ✅ Run records |
+| Overwritten results | Direct transfer code checks the old digest and reads the new file back. Archive important versions separately. | 🟡 Native writes await testing |
+| Irreproducible results | Save code, parameters, dependency records and checksums, then rerun in a second repository. | ✅ Synthetic examples |
+| Research away from your desk | Monitor jobs in a browser and authorize an assistant to help dispatch tasks. | 🟡 Phone-only use awaits testing |
+| Complex MCP or CLI setup | Run the basic example on GitHub’s website. | ✅ No terminal needed |
+| Dependence on one coding assistant | Start existing jobs without keeping Codex or Claude Code open. | ✅ Independent runs |
+| Repeated token use | Rerun saved code and inspect relevant logs as needed. | 🟡 Savings unmeasured |
+| Literature and writing | Bring verified results to ChatGPT for interpretation and drafting. | 🟡 Partial integration |
+| Formatting and referee reports | Link referee comments to edits, exhibits and rerun results. | 🔵 Planned for V4 |
+
+## 4. Local research vs. ResearchFerry
+
+This comparison assumes a manual local workflow. Teams already using Git, scripts and automation can also implement many of these practices locally.
+
+| Task | Typical manual workflow on a local computer | ResearchFerry |
+|---|---|---|
+| Starting point | Switch between applications. | Start from a project page or an authorized assistant. |
+| Writing code | Write or paste scripts into a local editor. | Commit changes and compare revisions line by line. |
+| Running code | Execute scripts on your machine. | Run a sequence of steps on a hosted runner. |
+| Computing resources | Limited by local hardware. | Limited by runner specifications, time and quotas. |
+| Software setup | Maintain each machine separately. | Install example dependencies from workflow settings. |
+| Shutting down | Local processes stop. | Independent hosted jobs can continue. |
+| Phone access | Connect remotely or return to your computer. | Monitor progress in a browser. Mobile dispatch needs further testing. |
+| Data management | Locate inputs by local path. | Keep code in a private repository and use approved storage for data. |
+| Backups | Copy and rename scripts. | Keep Git commit history. |
+| Parameter changes | Edit, rerun and compare by hand. | Rerun paired scenarios and calculate differences in the example. |
+| Figures | Adjust each plot separately. | Generate both language editions from plotting scripts. |
+| Result delivery | Organize local files manually. | Download artifacts or configure and verify Drive transfers. |
+| Replication | Reassemble the relevant code, data and environment. | Rerun a selected version and compare outputs. |
+| New papers | Recreate folders and configuration. | Start an independent copy from the template. |
+| Research time | Move files, launch each step and track versions manually. | Automate repeated steps and focus review on the sample, model and conclusions. |
 
 ## ChatGPT alone or ChatGPT with ResearchFerry?
 
