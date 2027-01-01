@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite ResearchFerry and include the commit used for replication."
+title: "ResearchFerry — Reproducible research in economics"
+authors:
+  - family-names: "Voyager"
+    affiliation: "South China University of Technology"
+type: software
+keywords:
+  - economics
+  - reproducibility
+  - scientific computing
+  - research automation
+  - econometrics

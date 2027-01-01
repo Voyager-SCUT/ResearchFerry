@@ -1,0 +1,10 @@
+{
+  "owner": "YOUR_GITHUB_LOGIN",
+  "owner_id": "YOUR_NUMERIC_OWNER_ID",
+  "template": "YOUR_PRIVATE_TEMPLATE_NAME",
+  "template_id": "YOUR_NUMERIC_TEMPLATE_ID",
+  "reviewed_main_sha": "YOUR_REVIEWED_40_CHARACTER_COMMIT",
+  "email": "YOUR_GOOGLE_ACCOUNT_EMAIL",
+  "project_id": "YOUR_DEDICATED_GOOGLE_CLOUD_PROJECT_ID",
+  "project_number": "YOUR_NUMERIC_CLOUD_PROJECT_NUMBER"
+}

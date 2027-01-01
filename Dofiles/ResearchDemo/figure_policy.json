@@ -1,0 +1,17 @@
+{
+  "default": "V1",
+  "documents": {
+    "V1": "Matlab图表规范V1.md",
+    "V2": "Matlab图表规范V2.md"
+  },
+  "verified_specification": false,
+  "editions": [
+    "CN_BW",
+    "EN_CR"
+  ],
+  "figures": [
+    "Fig01_Pension_and_Saving",
+    "Fig02_Discount_Factor_Comparison"
+  ],
+  "png_dpi": 600
+}

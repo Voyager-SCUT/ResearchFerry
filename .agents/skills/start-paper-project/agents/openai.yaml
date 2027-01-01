@@ -1,0 +1,4 @@
+interface:
+  display_name: "ResearchFerry · 论文建项"
+  short_description: "Plan and initialize an authorized private paper with synthetic checks and an archive."
+  default_prompt: "Use $start-paper-project to preview this named private paper before creation."

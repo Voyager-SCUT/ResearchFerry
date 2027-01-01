@@ -1,0 +1,28 @@
+{
+  "request_id": "demo-001",
+  "mode": "compare",
+  "files": [
+    {
+      "path": "Raw_data/demo.xlsx",
+      "format": "xlsx",
+      "sheet": "Data"
+    },
+    {
+      "path": "Raw_data/demo.dta",
+      "format": "dta"
+    },
+    {
+      "path": "Raw_data/demo.mat",
+      "format": "mat",
+      "variable": "panel",
+      "columns": ["household", "period", "pension", "saving"]
+    }
+  ],
+  "regression": {
+    "y": "saving",
+    "x": "pension",
+    "entity": "household",
+    "time": "period"
+  },
+  "previous_zip": "0000000000000000000000000000000000000000000000000000000000000000"
+}

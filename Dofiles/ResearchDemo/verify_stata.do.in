@@ -1,0 +1,28 @@
+* Optional validation on a licensed Stata 14+ installation.
+* Set the working directory to the extracted artifact directory first.
+* Use a fresh session or save your data. No license metadata is exported.
+version 14
+set more off
+preserve
+use "@PANEL@", clear
+assert _N == 120
+isid id scenario
+assert inrange(id, 1, 20) & inrange(scenario, 1, 6)
+assert abs(saving - (@BETA@*income - pension/@R@)/(1+@BETA@)) < 0.00001
+quietly regress saving income pension
+local ols = _b[pension]
+assert abs(_b[pension] + 1/(@R@*(1+@BETA@))) < 0.000001
+xtset id scenario
+quietly xtreg saving pension, fe
+local fe = _b[pension]
+assert abs(_b[pension] + 1/(@R@*(1+@BETA@))) < 0.000001
+display "OLS slope: " %15.10f `ols'
+display "Household FE slope: " %15.10f `fe'
+tempname fh
+file open `fh' using "@OUTPUT@", write text replace
+file write `fh' "method,slope" _n
+file write `fh' "OLS," %24.17g (`ols') _n
+file write `fh' "Household FE," %24.17g (`fe') _n
+file close `fh'
+restore
+display "RESEARCHDEMO_STATA_PASS"

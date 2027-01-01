@@ -1,0 +1,13 @@
+interface:
+  display_name: 摆渡科研统一调度
+  short_description: 在会话试算和云端复算之间选择，核对代码版本、结果回传及复现差异
+  default_prompt: 使用 $dispatch-research 判断本次科研任务应在哪里计算，并按授权范围运行、核验和记录结果。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

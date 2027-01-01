@@ -1,0 +1,28 @@
+name: Template checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['admin/**', 'Dofiles/**', '.github/workflows/**', 'docs/ResearchFerry-Starter.zip', 'LICENSE']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Check the unconfigured tree and starter manifest
+        run: python3 -I -B Dofiles/check_template.py
+      - name: Test project isolation without cloud credentials
+        run: |
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: -r admin/requirements.txt
+          python3 -B -m unittest discover -s admin -p 'test_*.py' -v
+          python3 -I -B admin/manager.py plan SamplePaper
+          python3 -B admin/create_project.py SamplePaper
+          bash admin/setup-template.sh

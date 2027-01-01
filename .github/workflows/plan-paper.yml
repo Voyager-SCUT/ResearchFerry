@@ -1,0 +1,47 @@
+name: Plan a private paper
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Paper name for preview only (use a synthetic title)
+        type: string
+        required: true
+        default: SamplePaper
+  push:
+    branches: [project-setup]
+    paths: ['admin/intake.json', 'admin/relay.py', 'admin/test_relay.py', '.github/workflows/plan-paper.yml']
+permissions:
+  contents: read
+jobs:
+  plan:
+    if: github.event.repository.private == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Preview the private project layout without creating resources
+        env:
+          PAPER_TITLE: ${{ inputs.title }}
+        run: |
+          python3 -I -B - <<'PY'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'admin')
+          import relay
+          if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch':
+              title = os.environ['PAPER_TITLE']
+          else:
+              source = relay.load(Path('admin/intake.json'))
+              if set(source) != {'title'}:
+                  raise ValueError('Provide a title only')
+              title = source['title']
+          spec = relay.plan(title)
+          print('PAPER_PLAN_READY', spec['repo'], spec['branch'], 'Private', 'MainOnly')
+          PY
+      - name: Verify synthetic project creation and isolation without credentials
+        run: |
+          python3 -m venv "$RUNNER_TEMP/paper-env"
+          "$RUNNER_TEMP/paper-env/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: -r admin/requirements.txt
+          "$RUNNER_TEMP/paper-env/bin/python" -B -m unittest discover -s admin -p 'test_*.py'

@@ -1,0 +1,51 @@
+name: Native MATLAB
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Licensed MATLAB runner
+        required: true
+        type: choice
+        options: [hosted, self-hosted]
+permissions:
+  contents: read
+jobs:
+  native_matlab:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.event.repository.private == true &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+      (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) ||
+       github.ref == 'refs/heads/research-cloud') &&
+      (inputs.target == 'hosted' || (inputs.target == 'self-hosted' && vars.MATLAB_ENABLED == 'true'))
+    runs-on: ${{ inputs.target == 'hosted' && 'ubuntu-24.04' || fromJSON('["self-hosted","matlab"]') }}
+    timeout-minutes: 30
+    steps:
+      - name: Require a batch token for hosted private repositories
+        if: inputs.target == 'hosted'
+        env:
+          TOKEN_SET: ${{ secrets.MLM_LICENSE_TOKEN != '' }}
+        run: |
+          test "$TOKEN_SET" = true || { echo "Configure MLM_LICENSE_TOKEN for private MATLAB jobs"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: Dofiles/MATLAB
+      - uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c
+        if: inputs.target == 'hosted'
+      - name: Run licensed hosted MATLAB
+        if: inputs.target == 'hosted'
+        uses: matlab-actions/run-command@6ae2bf9f18a9a17cac2dea4f3b7c57b15ab36fde
+        env:
+          MLM_LICENSE_TOKEN: ${{ secrets.MLM_LICENSE_TOKEN }}
+        with:
+          command: addpath('Dofiles/MATLAB'); panel_check(fullfile(getenv('RUNNER_TEMP'),'matlab-${{ github.run_id }}-${{ github.run_attempt }}'),'MATLAB')
+      - name: Run a licensed installation
+        if: inputs.target == 'self-hosted'
+        run: matlab -batch "addpath('Dofiles/MATLAB'); panel_check(fullfile(getenv('RUNNER_TEMP'),'matlab-${{ github.run_id }}-${{ github.run_attempt }}'),'MATLAB')"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: MATLAB-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/matlab-${{ github.run_id }}-${{ github.run_attempt }}/results.csv
+          if-no-files-found: error
+          retention-days: 14

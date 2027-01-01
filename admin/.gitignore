@@ -1,0 +1,6 @@
+# Private operator state belongs outside the checkout.
+owner.json
+manager.json
+*.jsonl
+client_secret*.json
+state/
